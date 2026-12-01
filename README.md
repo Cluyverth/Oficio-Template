@@ -141,3 +141,9 @@ uso de imagem.
 ## Licença
 
 [MIT](LICENSE) © 2026 Cluyverth Pereira
+
+## CSP de scripts em produção
+
+Depois de `bun run build`, os scripts da galeria, do modal, do botão de voltar ao topo e da recuperação do logotipo são arquivos JavaScript da própria origem. `script-src 'self'` é suficiente para esses arquivos. O HTML contém dados estruturados JSON-LD, que não são executáveis e dispensam hash.
+
+As fontes, imagens e folhas de estilo são locais. O mapa incorporado exige `https://www.google.com` em `frame-src`. O build de demonstração usa os mesmos módulos sob `/projetos/demo/oficio-template/`.

@@ -46,7 +46,7 @@ const initials = site.name
           src="/favicon.svg"
           alt=""
           class="h-8 w-8"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          data-nav-logo
         />
         <span class="hidden font-display text-lg font-bold text-stone-900" aria-hidden="true">
           {initials}
@@ -92,3 +92,19 @@ const initials = site.name
     </div>
   </nav>
 </header>
+
+<script>
+  const logo = document.querySelector<HTMLImageElement>("[data-nav-logo]");
+  const fallback = logo?.nextElementSibling;
+
+  if (logo && fallback) {
+    const showFallback = () => {
+      logo.classList.add("hidden");
+      fallback.classList.remove("hidden");
+    };
+
+    logo.addEventListener("error", showFallback, { once: true });
+    // The image can fail before this deferred module runs.
+    if (logo.complete && logo.naturalWidth === 0) showFallback();
+  }
+</script>
